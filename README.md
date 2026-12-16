@@ -1,6 +1,6 @@
 # SugamPath
 
-**Live deployment:** [sugam-path.vercel.app](https://sugam-path.vercel.app/)
+**Live deployment:** [sugampath.vercel.app](https://sugampath.vercel.app/)
 
 > India's State communicates in a register that mathematically excludes 18 million deaf citizens (and millions more low-literacy adults) from understanding their own rights. We built the bridge — and built it so it cannot lie.
 
@@ -55,7 +55,7 @@ flowchart TD
     B -. "POST /api/resimplify" .-> RS
     B -. "POST /api/query" .-> Q
 
-    subgraph API_TIER["API SERVER TIER  —  all LLM calls via Gemini 2.5 Flash · lib/gemini_client.ts"]
+    subgraph API_TIER["API SERVER TIER  —  all LLM calls via Gemini · lib/gemini_client.ts"]
         RS["secondary: /api/resimplify\nsimplify → faithfulness → render\nCache hit = instant swap"]:::secondary
         Q["secondary: /api/query\nVision → one-shot answer\nRefuses advice · answers in asker's language"]:::secondary
 
@@ -178,7 +178,7 @@ The Hindi alias map (~30 entries) gives play-all coverage of Hindi documents, bu
 ## Tech stack
 
 - **Frontend:** Next.js 14 (App Router) + TypeScript (strict) + Tailwind CSS. Single-stack TypeScript end-to-end.
-- **LLM:** Google Gemini 2.5 Flash (`@google/generative-ai`) — vision, structured JSON output, multilingual, 1M-token context.
+- **LLM:** Google Gemini (`@google/generative-ai`) — vision, structured JSON output, multilingual. Uses `gemini-3.5-flash-lite` by default; set `GEMINI_MODEL` to change it. (Built on Gemini 2.5 Flash, which is no longer available to new API keys.)
 - **Audio:** browser `SpeechSynthesis` API. Native, free, instant. Locale follows the language toggle.
 - **ISL videos:** ISLRTC's published archive, ~10,243 entries; bytes proxied through `/api/isl-video/<fileId>`.
 - **PII vault:** in-memory `Map`, request-scoped closure on the server. No persistence layer at all.
