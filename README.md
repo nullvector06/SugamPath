@@ -1,6 +1,6 @@
 # SugamPath
 
-**Live deployment:** [sugampath.vercel.app](https://sugampath.vercel.app/)
+**Live deployment:** [sugampath-app.vercel.app](https://sugampath-app.vercel.app/)
 
 > India's State communicates in a register that mathematically excludes 18 million deaf citizens (and millions more low-literacy adults) from understanding their own rights. We built the bridge — and built it so it cannot lie.
 
