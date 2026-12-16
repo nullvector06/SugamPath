@@ -5,7 +5,9 @@ import {
   type SafetySetting,
 } from "@google/generative-ai";
 
-const MODEL_ID = "gemini-2.5-flash";
+// Configurable because Gemini models are retired over time: gemini-2.5-flash, the
+// original model, is no longer available to new API keys. Set GEMINI_MODEL to override.
+const MODEL_ID = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const TIMEOUT_MS = 60_000;
 const MAX_RETRIES = 3;
 const BASE_BACKOFF_MS = 1_000;
@@ -79,10 +81,11 @@ export async function callGemini(
   // internal "thinking" pass on Gemini 2.5 Flash. Empirically this reduces
   // false-positive RECITATION blocks on transcription-style prompts (the
   // thinking trace itself sometimes pattern-matches as recitation), and
-  // halves latency.
-  const generationConfig = {
-    thinkingConfig: { thinkingBudget: 0 },
-  } as Record<string, unknown>;
+  // halves latency. Newer models reject this setting (400 "invalid argument"),
+  // so it is only sent to the 2.5 family.
+  const generationConfig = (
+    MODEL_ID.startsWith("gemini-2.5") ? { thinkingConfig: { thinkingBudget: 0 } } : {}
+  ) as Record<string, unknown>;
 
   const timeoutMs = options.timeoutMs ?? TIMEOUT_MS;
 
